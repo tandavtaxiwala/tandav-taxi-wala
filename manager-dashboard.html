@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Dashboard | TANDAV TAXI WALA</title>
+
+<style>
+:root {
+    --bg:#090909;
+    --panel:#151515;
+    --panel2:#1d1d1d;
+    --orange:#ff7900;
+    --orange-light:#ff9a35;
+    --white:#fff;
+    --muted:#a5a5a5;
+    --border:#303030;
+    --green:#22c55e;
+    --red:#ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--white);min-height:100vh}
+button{font:inherit;border:none;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:245px;background:#101010;border-right:1px solid var(--border);padding:25px 16px;flex-shrink:0}
+.brand{font-size:21px;font-weight:800;color:var(--orange);line-height:1.4;padding:0 10px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.sidebar-label{color:#777;font-size:11px;letter-spacing:1.5px;margin:35px 10px 12px}
+.nav-link{display:block;padding:13px 12px;margin-bottom:6px;border-radius:7px;color:#c7c7c7;text-decoration:none;font-size:14px;cursor:pointer;border-left:3px solid transparent}
+.nav-link:hover,.nav-link.active{background:#2b1c10;color:white;border-left-color:var(--orange)}
+.sidebar-footer{color:#777;font-size:11px;margin:35px 10px}
+
+/* MAIN */
+.main{flex:1;min-width:0;padding:30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h1{font-size:27px}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.orange-btn{background:var(--orange);color:white}
+.orange-btn:hover{background:var(--orange-light)}
+.dark-btn{background:#292929;color:white}
+.green-btn{background:#166534;color:white}
+.red-btn{background:#991b1b;color:white}
+.small-btn{padding:8px 10px;font-size:12px;margin:2px}
+
+/* MESSAGES */
+#pageMessage{display:none;padding:13px 16px;margin-bottom:20px;border-radius:8px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#pageMessage.show{display:block}
+#pageMessage.error{background:#351313;border:1px solid #8b2929;color:#ffb5b5}
+#pageMessage.success{background:#102b19;border:1px solid #26713e;color:#a7f3b8}
+#pageMessage.info{background:#20180f;border:1px solid #573515;color:#ffc18b}
+
+/* SECTIONS */
+.page-section{display:none}
+.page-section.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:15px;margin-bottom:25px}
+.stat-card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:21px}
+.stat-card p{color:var(--muted);font-size:13px}
+.stat-card h2{font-size:30px;margin-top:13px}
+.orange-text{color:var(--orange)}
+.panel{margin-bottom:20px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-heading h2{font-size:18px}
+.welcome-text{color:var(--muted);font-size:13px;line-height:1.7}
+
+/* TABLE */
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;min-width:850px;border-collapse:collapse;text-align:left}
+th{color:var(--muted);font-size:12px;padding:14px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{color:#e5e5e5;font-size:13px;padding:14px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.empty-message{color:var(--muted);text-align:center;padding:30px}
+.status{display:inline-block;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold;text-transform:capitalize}
+.status-pending{background:#422b0d;color:#ffc46b}
+.status-approved{background:#12351e;color:#86efac}
+.status-rejected{background:#421717;color:#fca5a5}
+.clickable-row{cursor:pointer;transition:background .2s}
+.clickable-row:hover{background:#24201c}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:15px}
+.feature-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px}
+.feature-card h3{color:var(--orange);margin-bottom:10px;font-size:16px}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.6}
+
+/* FILTERS */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select{padding:11px;background:#080d16;color:white;border:1px solid var(--border);border-radius:7px;min-width:150px}
+.filters input{flex:1}
+
+/* SETTINGS */
+.setting-row{padding:17px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none}
+.setting-row h3{font-size:15px;margin-bottom:7px}
+.setting-row p{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+
+/* BOOKING DETAILS MODAL */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(7px);
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+}
+.modal-overlay.open{display:flex}
+.modal{
+    width:100%;
+    max-width:850px;
+    max-height:92vh;
+    overflow-y:auto;
+    background:#111;
+    border:1px solid #49301d;
+    border-radius:16px;
+    box-shadow:0 20px 80px rgba(0,0,0,.7);
+    animation:modalIn .2s ease;
+}
+@keyframes modalIn{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.modal-header{
+    padding:22px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(120deg,#21150c,#111);
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+.modal-heading small{color:var(--orange);font-size:10px;letter-spacing:2px;font-weight:bold}
+.modal-heading h2{font-size:22px;margin-top:6px}
+.close-modal{
+    width:38px;height:38px;padding:0;
+    border-radius:50%;background:#292929;color:white;
+    font-size:23px;flex-shrink:0;
+}
+.close-modal:hover{background:#49301d;color:var(--orange)}
+.modal-body{padding:24px}
+.modal-topline{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin-bottom:22px;
+}
+.booking-id{font-size:13px;color:var(--muted)}
+.booking-id strong{color:var(--orange);font-size:17px}
+.detail-section{margin-bottom:24px}
+.detail-section-title{
+    color:var(--orange);
+    font-size:12px;
+    letter-spacing:1.4px;
+    font-weight:bold;
+    margin-bottom:12px;
+    text-transform:uppercase;
+}
+.detail-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+}
+.detail-item{
+    background:#1a1a1a;
+    border:1px solid #303030;
+    border-radius:9px;
+    padding:14px;
+    min-width:0;
+}
+.detail-item.full{grid-column:1/-1}
+.detail-item label{
+    display:block;color:#888;font-size:11px;
+    margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px;
+}
+.detail-item p{
+    color:#f1f1f1;font-size:14px;
+    line-height:1.5;overflow-wrap:anywhere;
+}
+.detail-item p.highlight{color:var(--orange);font-weight:bold}
+.detail-note{
+    background:#20180f;border:1px solid #573515;
+    border-radius:9px;padding:15px;color:#e9c6a8;
+    font-size:13px;line-height:1.7;white-space:pre-wrap;
+}
+.modal-footer{
+    padding:18px 24px;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;
+    gap:10px;flex-wrap:wrap;background:#111;
+}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap}
+.approval-info{color:var(--muted);font-size:12px;line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .sidebar{width:200px}
+    .main{padding:20px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .card-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+    .layout{display:block}
+    .sidebar{width:100%;padding:15px;border-right:none;border-bottom:1px solid var(--border)}
+    .sidebar-label{margin-top:20px}
+    .nav-link{display:inline-block;padding:10px;margin:3px;font-size:12px}
+    .main{padding:16px}
+    h1{font-size:22px}
+    .stats{gap:10px}
+    .stat-card{padding:15px}
+    .stat-card h2{font-size:25px}
+    .card-grid{grid-template-columns:1fr}
+    .modal-overlay{padding:8px}
+    .modal{max-height:96vh;border-radius:12px}
+    .modal-header{padding:17px}
+    .modal-body{padding:15px}
+    .modal-footer{padding:15px}
+    .detail-grid{grid-template-columns:1fr}
+    .detail-item.full{grid-column:auto}
+    .modal-heading h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">TANDAV TAXI WALA<small>MANAGER PANEL</small></div>
+    <div class="sidebar-label">MAIN MENU</div>
+    <a class="nav-link active" href="#dashboard" data-page="dashboard">Dashboard</a>
+    <a class="nav-link" href="#bookings" data-page="bookings">Bookings</a>
+    <a class="nav-link" href="#vehicles" data-page="vehicles">Vehicles</a>
+    <a class="nav-link" href="#ledger" data-page="ledger">Trip Ledger</a>
+    <a class="nav-link" href="#reports" data-page="reports">Reports</a>
+    <a class="nav-link" href="#settings" data-page="settings">Settings</a>
+    <p class="sidebar-footer">Any Time, Any Where</p>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p class="subtitle" id="managerInfo">Loading manager account...</p>
+    </div>
+    <div class="top-actions">
+        <button class="orange-btn" id="refreshButton">Refresh</button>
+        <button class="dark-btn" id="logoutButton">Logout</button>
+    </div>
+</header>
+
+<div id="pageMessage" role="status" aria-live="polite"></div>
+
+<!-- DASHBOARD -->
+<section class="page-section active" id="dashboard">
+    <div class="stats">
+        <div class="stat-card"><p>Total Bookings</p><h2 id="totalCount">0</h2></div>
+        <div class="stat-card"><p>Pending Bookings</p><h2 class="orange-text" id="pendingCount">0</h2></div>
+        <div class="stat-card"><p>Approved Bookings</p><h2 id="acceptedCount">0</h2></div>
+        <div class="stat-card"><p>Rejected Bookings</p><h2 id="rejectedCount">0</h2></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading"><h2 id="welcomeHeading">Welcome, Manager</h2></div>
+        <p class="welcome-text" id="welcomeDescription">Your live management dashboard is loading.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Recent Bookings</h2>
+            <button class="dark-btn" onclick="showPage('bookings')">View All</button>
+        </div>
+        <p class="welcome-text" style="margin-bottom:12px">Click any booking to view complete details.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Customer</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody id="recentBookingsBody">
+                    <tr><td colspan="5" class="empty-message">Loading bookings...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKINGS -->
+<section class="page-section" id="bookings">
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Booking Management</h2>
+            <span id="bookingCountLabel" class="welcome-text"></span>
+        </div>
+        <div class="filters">
+            <input type="search" id="bookingSearch" placeholder="Search customer, phone or booking ID...">
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+            <select id="typeFilter">
+                <option value="all">All Types</option>
+                <option value="one_way">One Way</option>
+                <option value="round_trip">Round Trip</option>
+                <option value="multi_day">Multi Day</option>
+                <option value="self_drive">Self Drive</option>
+            </select>
+        </div>
+        <p class="welcome-text" style="margin-bottom:12px">Click any booking row to open its details.</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Customer</th><th>Phone</th>
+                        <th>Pickup</th><th>Destination</th><th>Type</th>
+                        <th>Date</th><th>Status</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsBody">
+                    <tr><td colspan="9" class="empty-message">Loading bookings...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- VEHICLES -->
+<section class="page-section" id="vehicles">
+    <div class="panel">
+        <div class="panel-heading"><h2>Vehicle Management</h2></div>
+        <p class="welcome-text">Registered vehicles and their current availability.</p>
+        <div class="table-wrap" style="margin-top:20px">
+            <table>
+                <thead><tr><th>Vehicle</th><th>Type</th><th>Fuel</th><th>Transmission</th><th>Price / Day</th><th>Availability</th></tr></thead>
+                <tbody id="vehiclesBody"><tr><td colspan="6" class="empty-message">Loading vehicles...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- TRIP LEDGER -->
+<section class="page-section" id="ledger">
+    <div class="panel">
+        <div class="panel-heading"><h2>Trip Ledger</h2></div>
+        <p class="welcome-text">Trip income, fuel expenses, toll, parking, advance payments and remaining balances are not connected yet. A separate ledger database setup is required before financial records can be stored here.</p>
+    </div>
+    <div class="card-grid">
+        <div class="feature-card"><h3>Trip Income</h3><p>Record trip-wise customer payments.</p></div>
+        <div class="feature-card"><h3>Trip Expenses</h3><p>Track fuel, toll, parking and other expenses.</p></div>
+        <div class="feature-card"><h3>Payment Records</h3><p>Track advance and remaining payments.</p></div>
+    </div>
+</section>
+
+<!-- REPORTS -->
+<section class="page-section" id="reports">
+    <div class="panel">
+        <div class="panel-heading"><h2>Reports & Analytics</h2></div>
+        <p class="welcome-text">Your current booking statistics are available on the Dashboard. Income and expense reports will require the Trip Ledger database setup.</p>
+    </div>
+    <div class="card-grid">
+        <div class="feature-card"><h3>Booking Summary</h3><p>Current booking totals and status counts.</p></div>
+        <div class="feature-card"><h3>Monthly Report</h3><p>Monthly booking records can be added in a later phase.</p></div>
+        <div class="feature-card"><h3>Excel Export</h3><p>Excel export will be added after report setup.</p></div>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page-section" id="settings">
+    <div class="panel">
+        <div class="panel-heading"><h2>Manager Settings</h2></div>
+        <div class="setting-row"><h3>Manager Name</h3><p id="settingManagerName">Loading...</p></div>
+        <div class="setting-row"><h3>Manager Role</h3><p id="settingManagerRole">Loading...</p></div>
+        <div class="setting-row"><h3>Booking Approval</h3><p>Manager 1 (Atal Dixit) has final approval authority. Manager 2 (Jivendra Singh) cannot approve or reject.</p></div>
+        <div class="setting-row"><h3>Business Information</h3><p>TANDAV TAXI WALA | Lucknow | Service hours: 6 AM–7 PM</p></div>
+    </div>
+</section>
+</main>
+</div>
+
+<!-- BOOKING DETAILS MODAL -->
+<div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <div class="modal-heading">
+                <small>TANDAV TAXI WALA • BOOKING DETAILS</small>
+                <h2 id="modalTitle">Booking Information</h2>
+            </div>
+            <button class="close-modal" id="closeModalButton" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+            <div class="approval-info" id="modalApprovalInfo"></div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://gvilyskpijdtvhjbskkj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MKx4cbg__UuyCsDk8jUsfA_hYqmT8wz";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* GLOBALS */
+let currentManager = null;
+let allBookings = [];
+let allVehicles = [];
+let activeModalBookingId = null;
+
+const pageMessage = document.getElementById("pageMessage");
+const bookingModal = document.getElementById("bookingModal");
+
+/* HELPERS */
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[char]));
+}
+
+function displayValue(value) {
+    if (value === null || value === undefined || value === "") return "Not provided";
+    return String(value);
+}
+
+function showMessage(text,type="info") {
+    pageMessage.textContent = text;
+    pageMessage.className = "show " + type;
+}
+
+function clearMessage() {
+    pageMessage.textContent = "";
+    pageMessage.className = "";
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+    const date = new Date(String(value).length === 10 ? value+"T00:00:00" : value);
+    if (isNaN(date.getTime())) return escapeHTML(value);
+    return date.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
+
+function formatDateTime(value) {
+    if (!value) return "Not available";
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return escapeHTML(value);
+    return date.toLocaleString("en-IN",{
+        day:"2-digit",month:"short",year:"numeric",
+        hour:"2-digit",minute:"2-digit"
+    });
+}
+
+function formatType(value) {
+    const types = {
+        one_way:"One Way",
+        round_trip:"Round Trip",
+        multi_day:"Multi Day",
+        self_drive:"Self Drive"
+    };
+    return types[value] || value || "—";
+}
+
+function statusBadge(status) {
+    const safeStatus = ["pending","approved","rejected"].includes(status) ? status : "pending";
+    return `<span class="status status-${safeStatus}">${escapeHTML(safeStatus)}</span>`;
+}
+
+function isManager1() {
+    return currentManager && currentManager.role === "manager1_final_approval";
+}
+
+function getBookingDate(booking) {
+    return booking.pickup_date || booking.rental_start_date || null;
+}
+
+function getBookingById(id) {
+    return allBookings.find(item => String(item.id) === String(id));
+}
+
+/* NAVIGATION */
+function showPage(pageId) {
+    const selectedPage = document.getElementById(pageId);
+    if (!selectedPage) return;
+
+    document.querySelectorAll(".page-section").forEach(section => section.classList.remove("active"));
+    document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+
+    selectedPage.classList.add("active");
+
+    const activeLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+    if (activeLink) {
+        activeLink.classList.add("active");
+        document.getElementById("pageTitle").textContent = activeLink.textContent.trim();
+    }
+
+    if (window.location.hash !== "#"+pageId) {
+        history.replaceState(null,"","#"+pageId);
+    }
+}
+
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click",event => {
+        event.preventDefault();
+        showPage(link.dataset.page);
+    });
+});
+
+/* AUTHENTICATION AND MANAGER */
+async function checkManager() {
+    const {data:authData,error:authError} = await client.auth.getUser();
+
+    if (authError || !authData.user) {
+        window.location.replace("manager-login.html");
+        return false;
+    }
+
+    const {data:manager,error:managerError} = await client
+        .from("managers")
+        .select("name,email,role,user_id")
+        .eq("user_id",authData.user.id)
+        .maybeSingle();
+
+    if (managerError) throw managerError;
+
+    if (!manager || !["manager1_final_approval","manager2"].includes(manager.role)) {
+        await client.auth.signOut();
+        window.location.replace("manager-login.html");
+        return false;
+    }
+
+    currentManager = manager;
+
+    document.getElementById("managerInfo").textContent =
+        manager.name + " | " + (isManager1() ? "Manager 1 — Final Approval" : "Manager 2");
+
+    document.getElementById("welcomeHeading").textContent = "Welcome, " + manager.name;
+
+    document.getElementById("welcomeDescription").textContent = isManager1()
+        ? "You have final authority to approve or reject booking requests."
+        : "You can view booking information. Final approval is reserved for Manager 1.";
+
+    document.getElementById("settingManagerName").textContent = manager.name;
+    document.getElementById("settingManagerRole").textContent = isManager1()
+        ? "Manager 1 — Final Approval Authority"
+        : "Manager 2 — Booking Management";
+
+    return true;
+}
+
+/* LOAD BOOKINGS */
+async function loadBookings() {
+    const {data,error} = await client
+        .from("bookings")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+    if (error) throw error;
+
+    allBookings = data || [];
+    updateStatistics();
+    renderRecentBookings();
+    renderBookings();
+}
+
+/* STATISTICS */
+function updateStatistics() {
+    const total = allBookings.length;
+    const pending = allBookings.filter(b => b.status === "pending").length;
+    const approved = allBookings.filter(b => b.status === "approved").length;
+    const rejected = allBookings.filter(b => b.status === "rejected").length;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("pendingCount").textContent = pending;
+    document.getElementById("acceptedCount").textContent = approved;
+    document.getElementById("rejectedCount").textContent = rejected;
+    document.getElementById("bookingCountLabel").textContent = total + " bookings";
+}
+
+/* RECENT BOOKINGS */
+function renderRecentBookings() {
+    const tbody = document.getElementById("recentBookingsBody");
+    const recent = allBookings.slice(0,5);
+
+    if (!recent.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-message">No bookings found yet.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = recent.map(booking => `
+        <tr class="clickable-row" data-view-id="${escapeHTML(booking.id)}" title="Click to view booking details">
+            <td>#${escapeHTML(booking.id)}</td>
+            <td>${escapeHTML(booking.customer_name)}</td>
+            <td>${escapeHTML(formatType(booking.booking_type))}</td>
+            <td>${formatDate(getBookingDate(booking))}</td>
+            <td>${statusBadge(booking.status)}</td>
+        </tr>
+    `).join("");
+}
+
+/* ALL BOOKINGS */
+function renderBookings() {
+    const tbody = document.getElementById("bookingsBody");
+    const search = document.getElementById("bookingSearch").value.trim().toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+    const type = document.getElementById("typeFilter").value;
+
+    const filtered = allBookings.filter(booking => {
+        const matchesSearch =
+            String(booking.id).includes(search) ||
+            String(booking.customer_name || "").toLowerCase().includes(search) ||
+            String(booking.phone || "").toLowerCase().includes(search);
+
+        return matchesSearch &&
+            (status === "all" || booking.status === status) &&
+            (type === "all" || booking.booking_type === type);
+    });
+
+    if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-message">No matching bookings found.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(booking => {
+        let actionHTML = "—";
+
+        if (isManager1() && booking.status === "pending") {
+            actionHTML = `
+                <button class="green-btn small-btn" data-decision="approved" data-id="${escapeHTML(booking.id)}">Approve</button>
+                <button class="red-btn small-btn" data-decision="rejected" data-id="${escapeHTML(booking.id)}">Reject</button>
+            `;
+        } else if (booking.status === "pending") {
+            actionHTML = `<span class="welcome-text">Awaiting Manager 1</span>`;
+        }
+
+        return `
+            <tr class="clickable-row" data-view-id="${escapeHTML(booking.id)}" title="Click to view booking details">
+                <td>#${escapeHTML(booking.id)}</td>
+                <td>${escapeHTML(booking.customer_name)}</td>
+                <td>${escapeHTML(booking.phone)}</td>
+                <td>${escapeHTML(booking.pickup_location || "—")}</td>
+                <td>${escapeHTML(booking.drop_location || (booking.booking_type === "self_drive" ? "Self Drive" : "—"))}</td>
+                <td>${escapeHTML(formatType(booking.booking_type))}</td>
+                <td>${formatDate(getBookingDate(booking))}</td>
+                <td>${statusBadge(booking.status)}</td>
+                <td>${actionHTML}</td>
+            </tr>
+        `;
+    }).join("");
+}
+
+/* DETAIL CARD HELPER */
+function detailItem(label,value,options={}) {
+    const full = options.full ? " full" : "";
+    const highlight = options.highlight ? " highlight" : "";
+    return `
+        <div class="detail-item${full}">
+            <label>${escapeHTML(label)}</label>
+            <p class="${highlight.trim()}">${escapeHTML(displayValue(value))}</p>
+        </div>
+    `;
+}
+
+/* OPEN BOOKING DETAILS */
+function openBookingDetails(id) {
+    const booking = getBookingById(id);
+    if (!booking) return;
+
+    activeModalBookingId = String(booking.id);
+
+    const type = booking.booking_type;
+    const isRental = type === "self_drive";
+    const isMultiDay = type === "multi_day";
+    const isRoundTrip = type === "round_trip";
+
+    let journeyDetails = "";
+
+    if (isRental) {
+        journeyDetails = `
+            <div class="detail-section">
+                <div class="detail-section-title">Self Drive Rental Details</div>
+                <div class="detail-grid">
+                    ${detailItem("Vehicle requested",booking.rental_vehicle_type,{highlight:true})}
+                    ${detailItem("Rental start date",formatDate(booking.rental_start_date))}
+                    ${detailItem("Rental end date",formatDate(booking.rental_end_date))}
+                    ${detailItem("Pickup location",booking.pickup_location)}
+                </div>
+            </div>
+        `;
+    } else {
+        journeyDetails = `
+            <div class="detail-section">
+                <div class="detail-section-title">Journey Details</div>
+                <div class="detail-grid">
+                    ${detailItem("Pickup location",booking.pickup_location,{highlight:true})}
+                    ${detailItem("Destination",booking.drop_location,{highlight:true})}
+                    ${detailItem("Pickup date",formatDate(booking.pickup_date))}
+                    ${detailItem("Pickup time",booking.pickup_time)}
+                    ${detailItem("Passengers",booking.passenger_count)}
+                    ${isMultiDay ? detailItem("Trip end date",formatDate(booking.return_date)) : ""}
+                    ${isMultiDay ? detailItem("Trip duration",booking.trip_days ? booking.trip_days+" days" : null) : ""}
+                    ${isRoundTrip ? detailItem("Return date",formatDate(booking.return_date)) : ""}
+                    ${isRoundTrip ? detailItem("Return time",booking.return_time) : ""}
+                    ${detailItem("Trip type",booking.trip_type ? formatType(booking.trip_type) : formatType(type))}
+                </div>
+            </div>
+        `;
+    }
+
+    const message = booking.message;
+
+    document.getElementById("modalTitle").textContent = "Booking #" + booking.id;
+
+    document.getElementById("modalBody").innerHTML = `
+        <div class="modal-topline">
+            <div class="booking-id">BOOKING ID <strong>#${escapeHTML(booking.id)}</strong></div>
+            ${statusBadge(booking.status)}
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-title">Customer Information</div>
+            <div class="detail-grid">
+                ${detailItem("Customer name",booking.customer_name,{highlight:true})}
+                ${detailItem("Phone number",booking.phone)}
+                ${detailItem("Email address",booking.email)}
+                ${detailItem("Passenger count",booking.passenger_count)}
+            </div>
+        </div>
+
+        ${journeyDetails}
+
+        <div class="detail-section">
+            <div class="detail-section-title">Booking Information</div>
+            <div class="detail-grid">
+                ${detailItem("Booking category",formatType(type),{highlight:true})}
+                ${detailItem("Booking submitted",formatDateTime(booking.created_at))}
+                ${detailItem("Current status",booking.status)}
+                ${detailItem("Booking record ID",booking.id)}
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-title">Customer Requirements / Message</div>
+            <div class="detail-note">${escapeHTML(displayValue(message))}</div>
+        </div>
+    `;
+
+    const approvalInfo = document.getElementById("modalApprovalInfo");
+    if (booking.status === "approved" || booking.status === "rejected") {
+        approvalInfo.textContent =
+            "Decision recorded: " + formatDateTime(booking.approved_at);
+    } else {
+        approvalInfo.textContent = "This booking is awaiting a final decision.";
+    }
+
+    const actions = document.getElementById("modalActions");
+    actions.innerHTML = "";
+
+    if (isManager1() && booking.status === "pending") {
+        actions.innerHTML = `
+            <button class="green-btn" data-modal-decision="approved" data-id="${escapeHTML(booking.id)}">Approve Booking</button>
+            <button class="red-btn" data-modal-decision="rejected" data-id="${escapeHTML(booking.id)}">Reject Booking</button>
+        `;
+    }
+
+    bookingModal.classList.add("open");
+    bookingModal.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("closeModalButton").focus();
+}
+
+/* CLOSE MODAL */
+function closeBookingModal() {
+    bookingModal.classList.remove("open");
+    bookingModal.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    activeModalBookingId = null;
+}
+
+document.getElementById("closeModalButton").addEventListener("click",closeBookingModal);
+
+bookingModal.addEventListener("click",event => {
+    if (event.target === bookingModal) closeBookingModal();
+});
+
+document.addEventListener("keydown",event => {
+    if (event.key === "Escape" && bookingModal.classList.contains("open")) {
+        closeBookingModal();
+    }
+});
+
+/* TABLE ROW CLICKS */
+document.getElementById("bookingsBody").addEventListener("click",async event => {
+    const decisionButton = event.target.closest("button[data-decision]");
+
+    if (decisionButton) {
+        event.stopPropagation();
+        await makeBookingDecision(decisionButton.dataset.id,decisionButton.dataset.decision,decisionButton);
+        return;
+    }
+
+    const row = event.target.closest("tr[data-view-id]");
+    if (row) openBookingDetails(row.dataset.viewId);
+});
+
+document.getElementById("recentBookingsBody").addEventListener("click",event => {
+    const row = event.target.closest("tr[data-view-id]");
+    if (row) openBookingDetails(row.dataset.viewId);
+});
+
+/* MODAL APPROVAL BUTTONS */
+document.getElementById("modalActions").addEventListener("click",async event => {
+    const button = event.target.closest("button[data-modal-decision]");
+    if (!button) return;
+
+    await makeBookingDecision(button.dataset.id,button.dataset.modalDecision,button);
+});
+
+/* APPROVE / REJECT */
+async function makeBookingDecision(bookingId,decision,button) {
+    if (!isManager1()) {
+        showMessage("Only Manager 1 can approve or reject bookings.","error");
+        return;
+    }
+
+    if (!["approved","rejected"].includes(decision)) return;
+
+    const confirmed = confirm(
+        "Are you sure you want to " + decision + " booking #" + bookingId + "?"
+    );
+    if (!confirmed) return;
+
+    button.disabled = true;
+    const oldText = button.textContent;
+    button.textContent = "Processing...";
+    clearMessage();
+
+    try {
+        const {error} = await client.rpc("set_booking_decision",{
+            p_booking_id:Number(bookingId),
+            p_decision:decision
+        });
+
+        if (error) throw error;
+
+        await loadBookings();
+
+        showMessage("Booking #"+bookingId+" successfully "+decision+".","success");
+
+        if (activeModalBookingId === String(bookingId)) {
+            openBookingDetails(bookingId);
+        }
+
+    } catch(error) {
+        console.error("Booking decision error:",error);
+        showMessage("Could not update booking: "+error.message,"error");
+        button.disabled = false;
+        button.textContent = oldText;
+    }
+}
+
+/* LOAD VEHICLES */
+async function loadVehicles() {
+    const tbody = document.getElementById("vehiclesBody");
+
+    const {data,error} = await client
+        .from("vehicles")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+    if (error) throw error;
+
+    allVehicles = data || [];
+
+    if (!allVehicles.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-message">No vehicles registered yet.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = allVehicles.map(vehicle => `
+        <tr>
+            <td>${escapeHTML(vehicle.name)}</td>
+            <td>${escapeHTML(vehicle.vehicle_type)}</td>
+            <td>${escapeHTML(vehicle.fuel_type)}</td>
+            <td>${escapeHTML(vehicle.transmission)}</td>
+            <td>${vehicle.price_per_day == null ? "—" : "₹"+escapeHTML(vehicle.price_per_day)}</td>
+            <td>${vehicle.available
+                ? '<span class="status status-approved">Available</span>'
+                : '<span class="status status-rejected">Unavailable</span>'}</td>
+        </tr>
+    `).join("");
+}
+
+/* REFRESH */
+async function refreshDashboard() {
+    const button = document.getElementById("refreshButton");
+    button.disabled = true;
+    button.textContent = "Refreshing...";
+    clearMessage();
+
+    try {
+        await loadBookings();
+        await loadVehicles();
+        showMessage("Dashboard data refreshed successfully.","success");
+
+        if (activeModalBookingId) {
+            openBookingDetails(activeModalBookingId);
+        }
+    } catch(error) {
+        console.error("Refresh error:",error);
+        showMessage("Refresh failed: "+error.message,"error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Refresh";
+    }
+}
+
+document.getElementById("refreshButton").addEventListener("click",refreshDashboard);
+
+/* FILTERS */
+document.getElementById("bookingSearch").addEventListener("input",renderBookings);
+document.getElementById("statusFilter").addEventListener("change",renderBookings);
+document.getElementById("typeFilter").addEventListener("change",renderBookings);
+
+/* LOGOUT */
+document.getElementById("logoutButton").addEventListener("click",async function() {
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    this.disabled = true;
+    this.textContent = "Logging out...";
+
+    try {
+        const {error} = await client.auth.signOut();
+        if (error) throw error;
+
+        sessionStorage.removeItem("managerName");
+        sessionStorage.removeItem("managerRole");
+        window.location.replace("manager-login.html");
+    } catch(error) {
+        console.error("Logout error:",error);
+        showMessage("Logout failed: "+error.message,"error");
+        this.disabled = false;
+        this.textContent = "Logout";
+    }
+});
+
+/* START */
+async function startDashboard() {
+    try {
+        const authenticated = await checkManager();
+        if (!authenticated) return;
+
+        const initialPage = window.location.hash.replace("#","");
+        if (initialPage && document.getElementById(initialPage)) {
+            showPage(initialPage);
+        }
+
+        await loadBookings();
+        await loadVehicles();
+        clearMessage();
+
+    } catch(error) {
+        console.error("Dashboard initialization error:",error);
+        showMessage("Dashboard error: "+error.message,"error");
+    }
+}
+
+startDashboard();
+</script>
+</body>
+</html>

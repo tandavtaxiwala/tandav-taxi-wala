@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Login | TANDAV TAXI WALA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d16;
+    color: white;
+}
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background: #111b2b;
+    border: 1px solid #293b50;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+h1 {
+    text-align: center;
+    font-size: 27px;
+}
+
+h1 span {
+    color: #ff5722;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b7c3d3;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #526078;
+    border-radius: 7px;
+    background: #08111f;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #ff5722;
+    border-color: #ff5722;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #ff5722;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#loginMessage {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #ff7950;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<section class="login-section">
+    <div class="login-container">
+
+        <h1>TANDAV <span>TAXI WALA</span></h1>
+        <p class="subtitle">Manager Login Portal</p>
+
+        <form id="managerLoginForm">
+
+            <label for="managerEmail">Manager Email</label>
+            <input
+                type="email"
+                id="managerEmail"
+                placeholder="Enter manager email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="managerPassword">Password</label>
+            <input
+                type="password"
+                id="managerPassword"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+            <p id="loginMessage" role="alert" aria-live="polite"></p>
+
+        </form>
+
+        <a class="back-link" href="index.html">
+            ← Back to Website
+        </a>
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* SUPABASE CONNECTION */
+
+const SUPABASE_URL = "https://gvilyskpijdtvhjbskkj.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_MKx4cbg__UuyCsDk8jUsfA_hYqmT8wz";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+/* HTML ELEMENTS */
+
+const form = document.getElementById("managerLoginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("loginMessage");
+
+
+/* MANAGER LOGIN */
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    button.disabled = true;
+    button.textContent = "Logging in...";
+    message.textContent = "Checking credentials...";
+
+    try {
+
+        const email = document
+            .getElementById("managerEmail")
+            .value
+            .trim();
+
+        const password = document
+            .getElementById("managerPassword")
+            .value;
+
+        /* STEP 1: AUTHENTICATION */
+
+        const { data, error } = await client.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data.user) {
+            throw new Error("User authentication failed.");
+        }
+
+        /* STEP 2: CHECK MANAGER RECORD */
+
+        message.textContent = "Verifying manager account...";
+
+        const { data: manager, error: managerError } = await client
+            .from("managers")
+            .select("name, email, role, user_id")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+        if (managerError) {
+            throw managerError;
+        }
+
+        if (!manager) {
+            await client.auth.signOut();
+            throw new Error(
+                "Manager record not found. Contact administrator."
+            );
+        }
+
+        /* STEP 3: CHECK MANAGER ROLE */
+
+        const allowedRoles = [
+            "manager1_final_approval",
+            "manager2"
+        ];
+
+        if (!allowedRoles.includes(manager.role)) {
+            await client.auth.signOut();
+            throw new Error("Invalid manager role.");
+        }
+
+        /* STEP 4: SAVE MANAGER DETAILS */
+
+        sessionStorage.setItem("managerName", manager.name);
+        sessionStorage.setItem("managerRole", manager.role);
+
+        /* STEP 5: OPEN DASHBOARD */
+
+        message.textContent = "Login successful! Opening dashboard...";
+
+        window.location.href = "manager-dashboard.html";
+
+    } catch (error) {
+
+        console.error("Manager Login Error:", error);
+
+        message.textContent = "Login failed: " + error.message;
+
+        button.disabled = false;
+        button.textContent = "Login";
+    }
+
+});
+</script>
+
+</body>
+</html>
