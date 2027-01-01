@@ -605,58 +605,142 @@
 
             <div class="footer-column">
 
-                <h3>CONTACT US</h3>
+<h3>CONTACT US</h3>
 
-                <a href="tel:+918355000200">+91 8355000200</a>
-                <a href="tel:+919453227180">+91 9453227180</a>
+<a href="tel:+918355000200">
+    Atal Dixit: +91 8355000200
+</a>
 
-                <a href="mailto:taxiwalatandav@gmail.com">
-                    taxiwalatandav@gmail.com
-                </a>
+<a href="tel:+919453227180">
+    Jivendra Singh: +91 9453227180
+</a>
 
-                <p>Sneh Nagar, Alambagh, Lucknow, UP</p>
+<a href="tel:+917355957781">
+    Vatsal Dwivedi: +91 7355957781
+</a>
 
-            </div>
+<a href="mailto:taxiwalatandav@gmail.com">
+    taxiwalatandav@gmail.com
+</a>
 
+<p>Sneh Nagar, Alambagh, Lucknow, UP</p>
 
-            <div class="footer-column">
+</div>
 
-                <h3>CONNECT</h3>
+<div class="footer-column">
 
-                <a
-                    href="https://wa.me/918355000200"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    WhatsApp
-                </a>
+    <h3>CONNECT</h3>
 
-                <a href="manager-login.html">
-                    Manager Login
-                </a>
+    <p>Choose a manager to contact on WhatsApp</p>
 
-            </div>
+    <select id="managerSelect">
+        <option value="atal">Atal Dixit</option>
+        <option value="jivendra">Jivendra Singh</option>
+        <option value="vatsal">Vatsal Dwivedi</option>
+        <option value="all">Message All Three Managers</option>
+    </select>
 
-        </div>
+    <select id="messageType">
+        <option value="Booking Enquiry">Booking Enquiry</option>
+        <option value="Fare Enquiry">Fare Enquiry</option>
+        <option value="Trip Enquiry">Trip Enquiry</option>
+        <option value="Self-Drive Rental Enquiry">Self-Drive Rental Enquiry</option>
+        <option value="Other">Other</option>
+    </select>
 
+    <textarea
+        id="whatsappMessage"
+        placeholder="Write your message here..."
+        rows="4"
+    ></textarea>
 
-        <div class="footer-bottom">
+    <button type="button" onclick="sendManagerWhatsApp()">
+        Send WhatsApp Message
+    </button>
 
-            <p>
-                © <span id="currentYear"></span>
-                TANDAV TAXI WALA. All Rights Reserved.
-            </p>
+    <div id="whatsappLinks"></div>
 
-            <p>ANY TIME, ANY WHERE.</p>
+    <a href="manager-login.html">
+        Manager Login
+    </a>
 
-        </div>
+</div>
 
-    </footer>
+</div>
 
+<div class="footer-bottom">
 
-    <!-- SUPABASE AND WEBSITE SCRIPT -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
+    <p>
+        © <span id="currentYear"></span>
+        TANDAV TAXI WALA. All Rights Reserved.
+    </p>
+
+    <p>ANY TIME, ANY WHERE.</p>
+
+</div>
+
+</footer>
+
+<!-- SUPABASE AND WEBSITE SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+<script>
+function sendManagerWhatsApp() {
+
+    const managers = {
+        atal: "918355000200",
+        jivendra: "919453227180",
+        vatsal: "917355957781"
+    };
+
+    const selected = document.getElementById("managerSelect").value;
+    const category = document.getElementById("messageType").value;
+    const customMessage = document.getElementById("whatsappMessage").value.trim();
+
+    const message =
+        "Hello TANDAV TAXI WALA!\n\n" +
+        "Enquiry: " + category + "\n\n" +
+        "Message: " +
+        (customMessage || "I would like to know more about your services.");
+
+    const encodedMessage = encodeURIComponent(message);
+    const output = document.getElementById("whatsappLinks");
+
+    output.innerHTML = "";
+
+    if (selected === "all") {
+
+        Object.entries(managers).forEach(([name, number]) => {
+
+            const link = document.createElement("a");
+
+            link.href = "https://wa.me/" + number + "?text=" + encodedMessage;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Chat with " +
+                name.charAt(0).toUpperCase() + name.slice(1);
+
+            link.style.display = "block";
+            link.style.marginTop = "12px";
+
+            output.appendChild(link);
+
+        });
+
+    } else {
+
+        const url = "https://wa.me/" +
+            managers[selected] +
+            "?text=" + encodedMessage;
+
+        window.open(url, "_blank");
+
+    }
+}
+</script>
 
 </body>
 </html>
+
+                
