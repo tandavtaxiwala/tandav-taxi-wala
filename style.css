@@ -1,24 +1,26 @@
 /* =========================================
    TANDAV TAXI WALA
-   THEME: RACING RED + MATTE BLACK + WHITE
-   DESIGN: CLASSIC PREMIUM
+   THEME: CREAM + WHITE + BLACK + ORANGE
+   DESIGN: PREMIUM • CLEAN • RESPONSIVE
 ========================================= */
 
 :root {
-    --bg: #080808;
-    --bg-soft: #101010;
-    --surface: #151515;
-    --surface-light: #1d1d1d;
-
-    --red: #e50914;
-    --red-light: #ff3030;
-    --red-dark: #a90009;
-
+    --bg: #f7f5f0;
     --white: #ffffff;
-    --muted: #b8b8b8;
-    --border: #303030;
+    --cream: #eeeae1;
+    --black: #171717;
+    --black-soft: #242424;
 
-    --shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    --orange: #e87928;
+    --orange-dark: #c95d13;
+    --orange-light: #fff0e3;
+
+    --text: #202020;
+    --muted: #77736d;
+    --border: #e4dfd5;
+
+    --shadow: 0 12px 35px rgba(30, 25, 18, 0.08);
+    --radius: 10px;
 }
 
 * {
@@ -29,12 +31,12 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 100px;
 }
 
 body {
     background: var(--bg);
-    color: var(--white);
+    color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
@@ -47,7 +49,8 @@ a {
 
 button,
 input,
-select {
+select,
+textarea {
     font: inherit;
 }
 
@@ -56,23 +59,29 @@ img {
     max-width: 100%;
 }
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
 
 /* =========================================
-   NAVIGATION BAR
+   HEADER & NAVIGATION
 ========================================= */
 
 .header {
     width: 100%;
-    background: rgba(8, 8, 8, 0.97);
-    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
 }
 
 .navbar {
     max-width: 1400px;
-    min-height: 85px;
+    min-height: 82px;
     margin: auto;
     padding: 12px 5%;
 
@@ -90,21 +99,22 @@ img {
 }
 
 .logo img {
-    width: 55px;
-    height: 55px;
+    width: 54px;
+    height: 54px;
     object-fit: contain;
     border-radius: 8px;
 }
 
 .logo-text h2 {
+    color: var(--black);
     font-size: 17px;
     font-weight: 900;
     line-height: 1.3;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
 }
 
 .logo-text h2 span {
-    color: var(--red);
+    color: var(--orange);
 }
 
 .logo-text small {
@@ -120,30 +130,31 @@ img {
 }
 
 .nav-links a {
-    color: #d5d5d5;
+    color: #45413c;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     transition: 0.25s ease;
 }
 
 .nav-links a:hover {
-    color: var(--red-light);
+    color: var(--orange);
 }
 
 .nav-book-btn {
-    background: var(--red);
+    display: inline-block;
+    background: var(--orange);
     color: var(--white);
     padding: 12px 21px;
-    border-radius: 4px;
+    border-radius: 5px;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    transition: 0.25s ease;
+    letter-spacing: 0.4px;
     white-space: nowrap;
+    transition: 0.25s ease;
 }
 
 .nav-book-btn:hover {
-    background: var(--red-light);
+    background: var(--orange-dark);
     transform: translateY(-2px);
 }
 
@@ -170,14 +181,15 @@ img {
 
 .hero-tag,
 .section-tag {
-    color: var(--red-light);
+    color: var(--orange-dark);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 3px;
     margin-bottom: 17px;
 }
 
 .hero-content h1 {
+    color: var(--black);
     font-size: clamp(42px, 5.5vw, 76px);
     font-weight: 900;
     line-height: 1.08;
@@ -187,7 +199,7 @@ img {
 
 .hero-content h1 span {
     display: block;
-    color: var(--red);
+    color: var(--orange);
 }
 
 .hero-description {
@@ -209,31 +221,34 @@ img {
 .secondary-btn {
     display: inline-block;
     padding: 14px 25px;
-    border-radius: 4px;
+    border-radius: 5px;
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
     transition: 0.25s ease;
 }
 
 .primary-btn {
-    background: var(--red);
+    background: var(--orange);
     color: white;
+    border: 1px solid var(--orange);
 }
 
 .primary-btn:hover {
-    background: var(--red-light);
+    background: var(--orange-dark);
+    border-color: var(--orange-dark);
     transform: translateY(-3px);
 }
 
 .secondary-btn {
-    border: 1px solid #777;
-    color: white;
+    background: transparent;
+    border: 1px solid #aaa39a;
+    color: var(--black);
 }
 
 .secondary-btn:hover {
-    border-color: var(--red);
-    color: var(--red-light);
+    border-color: var(--orange);
+    color: var(--orange-dark);
 }
 
 .hero-points {
@@ -243,12 +258,9 @@ img {
 }
 
 .hero-points span {
-    color: #c5c5c5;
+    color: #625e58;
     font-size: 11px;
-}
-
-.hero-points span::first-letter {
-    color: var(--red);
+    font-weight: 600;
 }
 
 .hero-image {
@@ -259,10 +271,11 @@ img {
 .hero-image-frame {
     width: 100%;
     height: 370px;
-    background: var(--surface);
-    border-radius: 8px;
+    background: var(--cream);
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #292929;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
 }
 
 .hero-image-frame img {
@@ -279,7 +292,7 @@ img {
 }
 
 .hero-image-label span {
-    color: var(--red);
+    color: var(--orange);
     font-size: 23px;
     font-weight: 900;
 }
@@ -306,6 +319,7 @@ img {
 }
 
 .section-heading h2 {
+    color: var(--black);
     font-size: clamp(30px, 4vw, 43px);
     font-weight: 900;
     line-height: 1.2;
@@ -313,7 +327,7 @@ img {
 }
 
 .section-heading h2 span {
-    color: var(--red);
+    color: var(--orange);
 }
 
 .section-heading > p:last-child {
@@ -331,9 +345,9 @@ img {
 ========================================= */
 
 .services {
-    background: var(--bg-soft);
-    border-top: 1px solid #1c1c1c;
-    border-bottom: 1px solid #1c1c1c;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .services-grid {
@@ -346,27 +360,29 @@ img {
 }
 
 .service-card {
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius);
     padding: 28px 22px;
     min-height: 230px;
     transition: 0.3s ease;
 }
 
 .service-card:hover {
-    border-color: var(--red);
+    border-color: var(--orange);
     transform: translateY(-5px);
+    box-shadow: var(--shadow);
 }
 
 .service-number {
-    color: var(--red);
+    color: var(--orange);
     font-size: 27px;
     font-weight: 900;
     margin-bottom: 23px;
 }
 
 .service-card h3 {
+    color: var(--black);
     font-size: 15px;
     font-weight: 800;
     margin-bottom: 12px;
@@ -380,24 +396,24 @@ img {
 }
 
 .service-card a {
-    color: var(--red-light);
+    color: var(--orange-dark);
     font-size: 12px;
     font-weight: 800;
 }
 
 .service-card a:hover {
-    color: white;
+    color: var(--black);
 }
 
 
 /* =========================================
-   FLEET — TEXT-BASED VEHICLE CARDS
+   FLEET SECTION
 ========================================= */
 
 .fleet-section {
     padding: 100px 7%;
     background: var(--bg);
-    color: var(--white);
+    color: var(--text);
 }
 
 .fleet-container {
@@ -411,20 +427,21 @@ img {
 }
 
 .fleet-tag {
-    color: var(--red-light);
+    color: var(--orange-dark);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 3px;
 }
 
 .fleet-heading h2 {
+    color: var(--black);
     font-size: clamp(32px, 5vw, 52px);
     font-weight: 900;
     margin: 15px 0;
 }
 
 .fleet-heading h2 span {
-    color: var(--red);
+    color: var(--orange);
 }
 
 .fleet-heading p {
@@ -444,20 +461,21 @@ img {
     gap: 18px;
     min-width: 0;
     padding: 25px;
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: var(--radius);
     transition: 0.25s ease;
 }
 
 .fleet-card:hover {
-    border-color: var(--red);
+    border-color: var(--orange);
     transform: translateY(-4px);
+    box-shadow: var(--shadow);
 }
 
 .fleet-number {
     flex: 0 0 auto;
-    color: var(--red);
+    color: var(--orange);
     font-size: 25px;
     font-weight: 900;
 }
@@ -468,6 +486,7 @@ img {
 }
 
 .fleet-info h3 {
+    color: var(--black);
     font-size: 18px;
     margin-bottom: 6px;
 }
@@ -479,7 +498,7 @@ img {
 
 .fleet-seats {
     flex: 0 0 auto;
-    color: #ddd;
+    color: #625e58;
     font-size: 12px;
     white-space: nowrap;
 }
@@ -497,9 +516,9 @@ img {
 .fleet-book-btn {
     display: inline-block;
     padding: 13px 25px;
-    background: var(--red);
+    background: var(--orange);
     color: var(--white);
-    border-radius: 4px;
+    border-radius: 5px;
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.5px;
@@ -507,7 +526,7 @@ img {
 }
 
 .fleet-book-btn:hover {
-    background: var(--red-light);
+    background: var(--orange-dark);
     transform: translateY(-2px);
 }
 
@@ -519,8 +538,8 @@ img {
 .booking-section,
 .trip-section,
 .rental-section {
-    background: var(--bg-soft);
-    border-top: 1px solid #202020;
+    background: var(--white);
+    border-top: 1px solid var(--border);
 }
 
 .trip-section {
@@ -528,16 +547,17 @@ img {
 }
 
 .rental-section {
-    background: var(--bg-soft);
+    background: var(--white);
 }
 
 .booking-container {
     max-width: 950px;
     margin: auto;
     padding: 35px;
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
 }
 
 .form-grid {
@@ -553,43 +573,52 @@ img {
 }
 
 .form-group label {
-    color: #eeeeee;
+    color: var(--black);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
     width: 100%;
-    height: 48px;
-    padding: 0 14px;
-    border: 1px solid #383838;
-    border-radius: 4px;
-    background: #101010;
-    color: white;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #ded9d0;
+    border-radius: 5px;
+    background: #faf9f6;
+    color: var(--black);
     outline: none;
     font-size: 13px;
     transition: 0.2s ease;
 }
 
-.form-group input::placeholder {
-    color: #777;
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #99938a;
 }
 
 .form-group input:focus,
-.form-group select:focus {
-    border-color: var(--red);
-    box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.12);
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(232, 121, 40, 0.12);
+    background: var(--white);
 }
 
 .form-group select option {
-    background: #151515;
-    color: white;
+    background: white;
+    color: var(--black);
 }
 
 .form-group input[type="date"],
 .form-group input[type="time"] {
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 .full-width {
@@ -601,10 +630,10 @@ img {
     width: 100%;
     min-height: 49px;
     margin-top: 27px;
-    background: var(--red);
+    background: var(--orange);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     font-size: 13px;
     font-weight: 900;
     letter-spacing: 0.7px;
@@ -613,12 +642,14 @@ img {
 }
 
 .form-submit:hover {
-    background: var(--red-light);
+    background: var(--orange-dark);
+    transform: translateY(-2px);
 }
 
 .form-submit:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
 .form-message {
@@ -630,11 +661,11 @@ img {
 }
 
 .form-message.success {
-    color: #55d98a;
+    color: #18834a;
 }
 
 .form-message.error {
-    color: #ff6666;
+    color: #c0392b;
 }
 
 
@@ -650,10 +681,11 @@ img {
     max-width: 850px;
     margin: auto;
     padding: 28px;
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--red);
-    border-radius: 5px;
+    border-left: 4px solid var(--orange);
+    border-radius: 7px;
+    box-shadow: var(--shadow);
 }
 
 .status-info p {
@@ -664,12 +696,12 @@ img {
 
 
 /* =========================================
-   ABOUT
+   ABOUT SECTION
 ========================================= */
 
 .about-section {
-    background: var(--bg-soft);
-    border-top: 1px solid #202020;
+    background: var(--white);
+    border-top: 1px solid var(--border);
 }
 
 .about-content {
@@ -679,13 +711,14 @@ img {
 }
 
 .about-content h2 {
+    color: var(--black);
     font-size: clamp(28px, 4vw, 42px);
     font-weight: 900;
     margin-bottom: 23px;
 }
 
 .about-content h2 span {
-    color: var(--red);
+    color: var(--orange);
 }
 
 .about-content > p:not(.section-tag):not(.about-tagline) {
@@ -696,7 +729,7 @@ img {
 
 .about-tagline {
     margin-top: 25px;
-    color: var(--red-light);
+    color: var(--orange-dark);
     font-size: 13px;
     font-weight: 900;
     letter-spacing: 2px;
@@ -708,31 +741,34 @@ img {
 ========================================= */
 
 .footer {
-    background: #050505;
-    border-top: 2px solid var(--red);
+    background: var(--black);
+    color: var(--white);
+    border-top: 4px solid var(--orange);
     padding: 55px 7% 20px;
 }
 
 .footer-grid {
     max-width: 1250px;
     margin: auto;
+
     display: grid;
     grid-template-columns: 1.5fr 1fr 1.4fr 1fr;
     gap: 35px;
 }
 
 .footer-brand h2 {
+    color: var(--white);
     font-size: 19px;
     font-weight: 900;
     margin-bottom: 8px;
 }
 
 .footer-brand h2 span {
-    color: var(--red);
+    color: var(--orange);
 }
 
 .footer-brand p {
-    color: var(--muted);
+    color: #aaa59d;
     font-size: 12px;
     margin-bottom: 8px;
 }
@@ -751,20 +787,20 @@ img {
 
 .footer-column a,
 .footer-column p {
-    color: var(--muted);
+    color: #b9b4ac;
     font-size: 12px;
     overflow-wrap: anywhere;
 }
 
 .footer-column a:hover {
-    color: var(--red-light);
+    color: var(--orange);
 }
 
 .footer-bottom {
     max-width: 1250px;
     margin: 45px auto 0;
     padding-top: 20px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #393939;
 
     display: flex;
     justify-content: space-between;
@@ -773,13 +809,82 @@ img {
 }
 
 .footer-bottom p {
-    color: #777;
+    color: #99938a;
     font-size: 11px;
 }
 
 
 /* =========================================
-   RESPONSIVE TABLET
+   WHATSAPP MANAGER CONTACT
+========================================= */
+
+#managerSelect,
+#messageType,
+#whatsappMessage {
+    width: 100%;
+    padding: 12px 13px;
+    margin-top: 7px;
+    background: #292929;
+    color: white;
+    border: 1px solid #4a4742;
+    border-radius: 5px;
+    outline: none;
+    font-size: 13px;
+}
+
+#managerSelect:focus,
+#messageType:focus,
+#whatsappMessage:focus {
+    border-color: var(--orange);
+}
+
+#whatsappMessage {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#whatsappLinks a,
+.footer button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#whatsappLinks a:hover,
+.footer button:hover {
+    background: var(--orange-dark);
+}
+
+
+/* =========================================
+   ACCESSIBILITY & INTERACTION
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(232, 121, 40, 0.45);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--orange);
+    color: white;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
 ========================================= */
 
 @media (max-width: 1000px) {
@@ -804,9 +909,12 @@ img {
         padding-right: 5%;
     }
 
-    .services-grid,
-    .fleet-grid {
+    .services-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fleet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .footer-grid {
@@ -816,30 +924,13 @@ img {
 
 
 /* =========================================
-   RESPONSIVE MOBILE
+   MOBILE RESPONSIVE
 ========================================= */
 
 @media (max-width: 650px) {
 
-    .fleet-section {
-        padding: 65px 20px;
-    }
-
-    .fleet-card {
-        padding: 20px 16px;
-        gap: 12px;
-    }
-
-    .fleet-info h3 {
-        font-size: 16px;
-    }
-
-    .fleet-seats {
-        font-size: 10px;
-    }
-
     html {
-        scroll-padding-top: 125px;
+        scroll-padding-top: 130px;
     }
 
     .navbar {
@@ -850,17 +941,22 @@ img {
         gap: 12px;
     }
 
+    .logo {
+        gap: 9px;
+    }
+
     .logo img {
-        width: 45px;
-        height: 45px;
+        width: 43px;
+        height: 43px;
     }
 
     .logo-text h2 {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .logo-text small {
-        font-size: 8px;
+        font-size: 7px;
+        letter-spacing: 1.5px;
     }
 
     .nav-book-btn {
@@ -871,9 +967,10 @@ img {
     .nav-links {
         width: 100%;
         overflow-x: auto;
-        padding: 7px 0 4px;
+        padding: 7px 0 5px;
         gap: 23px;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
     }
 
     .nav-links::-webkit-scrollbar {
@@ -887,12 +984,14 @@ img {
 
     .hero {
         grid-template-columns: 1fr;
-        padding: 65px 22px;
+        padding: 60px 22px;
         gap: 35px;
+        min-height: auto;
     }
 
     .hero-content h1 {
-        font-size: 47px;
+        font-size: 45px;
+        letter-spacing: -1.5px;
     }
 
     .hero-description {
@@ -927,8 +1026,7 @@ img {
         font-size: 12px;
     }
 
-    .services-grid,
-    .fleet-grid {
+    .services-grid {
         grid-template-columns: 1fr;
         gap: 14px;
     }
@@ -940,6 +1038,28 @@ img {
 
     .service-number {
         margin-bottom: 12px;
+    }
+
+    .fleet-section {
+        padding: 65px 20px;
+    }
+
+    .fleet-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .fleet-card {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+
+    .fleet-info h3 {
+        font-size: 16px;
+    }
+
+    .fleet-seats {
+        font-size: 10px;
     }
 
     .booking-container {
@@ -957,6 +1077,10 @@ img {
 
     .form-submit {
         font-size: 11px;
+    }
+
+    .status-info {
+        padding: 20px;
     }
 
     .footer {
@@ -982,7 +1106,7 @@ img {
 @media (max-width: 380px) {
 
     .hero-content h1 {
-        font-size: 39px;
+        font-size: 38px;
     }
 
     .hero-buttons {
@@ -994,24 +1118,24 @@ img {
         text-align: center;
     }
 
+    .fleet-card {
+        flex-wrap: wrap;
+    }
+
+    .fleet-seats {
+        width: 100%;
+        padding-left: 37px;
+    }
+
     .footer-grid {
         grid-template-columns: 1fr;
     }
-
 }
 
 
 /* =========================================
-   ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--red-light);
-    outline-offset: 3px;
-}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1022,5 +1146,4 @@ select:focus-visible {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-
 }
