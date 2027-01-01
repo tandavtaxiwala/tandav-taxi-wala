@@ -15,7 +15,7 @@
 <header class="header" id="home">
     <nav class="navbar">
         <a href="#home" class="logo">
-           <img src="hero-car.png.jfif" alt="Tandav Taxi Wala">
+            <img src="images/Tandav-taxi-wala.jpeg" alt="Tandav Taxi Wala Logo">
             <div class="logo-text">
                 <h2>TANDAV <span>TAXI WALA</span></h2>
                 <small>ANY TIME, ANY WHERE</small>
@@ -62,8 +62,9 @@
 
         <div class="hero-image">
             <div class="hero-image-frame">
-              <img src="hero-car.PNG.jfif" alt="Tandav Taxi Wala">
+                <img src="hero-car.png.jfif" alt="TANDAV TAXI WALA Cab">
             </div>
+
             <div class="hero-image-label">
                 <span>01 / YOUR RIDE</span>
                 <span>LUCKNOW, INDIA</span>
@@ -84,6 +85,7 @@
         </div>
 
         <div class="services-grid">
+
             <article class="service-card">
                 <span class="service-number">01</span>
                 <div>
@@ -119,12 +121,14 @@
                     <a href="#rental-booking">RENT A CAR <span>↗</span></a>
                 </div>
             </article>
+
         </div>
     </section>
 
     <!-- FLEET -->
     <section class="fleet-section" id="fleet">
         <div class="fleet-container">
+
             <div class="section-topline">
                 <p class="eyebrow">OUR FLEET</p>
                 <span>02 — VEHICLES</span>
@@ -136,6 +140,7 @@
             </div>
 
             <div class="fleet-grid">
+
                 <div class="fleet-card">
                     <span class="fleet-number">01</span>
                     <div class="fleet-info">
@@ -171,18 +176,21 @@
                     </div>
                     <span class="fleet-seats">GROUP</span>
                 </div>
+
             </div>
 
             <div class="fleet-bottom">
                 <p>Ready to plan your next journey?</p>
                 <a href="#booking">BOOK YOUR RIDE ↗</a>
             </div>
+
         </div>
     </section>
 
     <!-- CAB BOOKING -->
     <section class="booking-section section-padding" id="booking">
         <div class="booking-layout">
+
             <div class="booking-intro">
                 <p class="eyebrow">LET'S GET YOU THERE</p>
                 <h2>Book your<br><span>next ride.</span></h2>
@@ -192,31 +200,39 @@
 
             <div class="booking-container">
                 <form id="cabBookingForm">
+
                     <div class="form-grid">
+
                         <div class="form-group">
                             <label for="customerName">Full Name</label>
                             <input type="text" id="customerName" placeholder="Your name" required>
                         </div>
+
                         <div class="form-group">
                             <label for="customerPhone">Mobile Number</label>
                             <input type="tel" id="customerPhone" maxlength="10" placeholder="10-digit number" required>
                         </div>
+
                         <div class="form-group">
                             <label for="pickup">Pickup Location</label>
                             <input type="text" id="pickup" placeholder="Where should we pick you up?" required>
                         </div>
+
                         <div class="form-group">
                             <label for="destination">Destination</label>
                             <input type="text" id="destination" placeholder="Where are you going?" required>
                         </div>
+
                         <div class="form-group">
                             <label for="journeyDate">Journey Date</label>
                             <input type="date" id="journeyDate" required>
                         </div>
+
                         <div class="form-group">
                             <label for="journeyTime">Journey Time</label>
                             <input type="time" id="journeyTime" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripType">Journey Type</label>
                             <select id="tripType" required>
@@ -225,27 +241,36 @@
                                 <option value="Round Trip">Round Trip</option>
                             </select>
                         </div>
+
                         <div class="form-group">
                             <label for="passengers">Passengers</label>
                             <select id="passengers" required>
                                 <option value="">Select passengers</option>
-                                <option value="1">1</option><option value="2">2</option>
-                                <option value="3">3</option><option value="4">4</option>
-                                <option value="5">5</option><option value="6">6</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
                                 <option value="7">7</option>
                             </select>
                         </div>
+
                     </div>
+
                     <button type="submit" class="form-submit">SUBMIT CAB BOOKING <span>↗</span></button>
                     <p id="bookingMessage" class="form-message" role="status"></p>
+
                 </form>
             </div>
+
         </div>
     </section>
 
     <!-- MULTI-DAY TRIP -->
     <section class="trip-section section-padding" id="trip-booking">
         <div class="booking-layout">
+
             <div class="booking-intro">
                 <p class="eyebrow">GO A LITTLE FURTHER</p>
                 <h2>Trips made<br><span>simpler.</span></h2>
@@ -255,58 +280,77 @@
 
             <div class="booking-container">
                 <form id="tripForm">
+
                     <div class="form-grid">
+
                         <div class="form-group">
                             <label for="tripName">Full Name</label>
                             <input type="text" id="tripName" placeholder="Your name" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripPhone">Mobile Number</label>
                             <input type="tel" id="tripPhone" maxlength="10" placeholder="10-digit number" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripPickup">Pickup Location</label>
                             <input type="text" id="tripPickup" placeholder="Starting point" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripDestination">Destination</label>
                             <input type="text" id="tripDestination" placeholder="Your destination" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripStart">Trip Start Date</label>
                             <input type="date" id="tripStart" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripEnd">Trip End Date</label>
                             <input type="date" id="tripEnd" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tripPassengers">Passengers</label>
                             <select id="tripPassengers" required>
                                 <option value="">Select passengers</option>
-                                <option value="1">1</option><option value="2">2</option>
-                                <option value="3">3</option><option value="4">4</option>
-                                <option value="5">5</option><option value="6">6</option>
-                                <option value="7">7</option><option value="8">8</option>
-                                <option value="9">9</option><option value="10">10</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
                                 <option value="11">11+</option>
                             </select>
                         </div>
+
                         <div class="form-group">
                             <label for="tripRequirements">Additional Requirements</label>
                             <input type="text" id="tripRequirements" placeholder="Anything else we should know?">
                         </div>
+
                     </div>
+
                     <button type="submit" class="form-submit">SUBMIT TRIP REQUEST <span>↗</span></button>
                     <p id="tripMessage" class="form-message" role="status"></p>
+
                 </form>
             </div>
+
         </div>
     </section>
 
     <!-- SELF-DRIVE RENTAL -->
     <section class="rental-section section-padding" id="rental-booking">
         <div class="booking-layout">
+
             <div class="booking-intro">
                 <p class="eyebrow">TAKE THE WHEEL</p>
                 <h2>Your car.<br><span>Your journey.</span></h2>
@@ -316,15 +360,19 @@
 
             <div class="booking-container">
                 <form id="selfDriveForm">
+
                     <div class="form-grid">
+
                         <div class="form-group">
                             <label for="rentalName">Full Name</label>
                             <input type="text" id="rentalName" placeholder="Your name" required>
                         </div>
+
                         <div class="form-group">
                             <label for="rentalPhone">Mobile Number</label>
                             <input type="tel" id="rentalPhone" maxlength="10" placeholder="10-digit number" required>
                         </div>
+
                         <div class="form-group">
                             <label for="rentalCar">Select Vehicle</label>
                             <select id="rentalCar" required>
@@ -338,27 +386,35 @@
                                 <option value="Other">Other Vehicle</option>
                             </select>
                         </div>
+
                         <div class="form-group">
                             <label for="rentalPickup">Pickup Location</label>
                             <input type="text" id="rentalPickup" placeholder="Pickup location" required>
                         </div>
+
                         <div class="form-group">
                             <label for="rentalStart">Rental Start Date</label>
                             <input type="date" id="rentalStart" required>
                         </div>
+
                         <div class="form-group">
                             <label for="rentalEnd">Rental End Date</label>
                             <input type="date" id="rentalEnd" required>
                         </div>
+
                         <div class="form-group full-width">
                             <label for="rentalRequirements">Additional Requirements</label>
                             <input type="text" id="rentalRequirements" placeholder="Any additional requirements?">
                         </div>
+
                     </div>
+
                     <button type="submit" class="form-submit">SUBMIT RENTAL REQUEST <span>↗</span></button>
                     <p id="rentalMessage" class="form-message" role="status"></p>
+
                 </form>
             </div>
+
         </div>
     </section>
 
@@ -376,12 +432,14 @@
         <div class="about-content">
             <p class="eyebrow">A LITTLE ABOUT US</p>
             <h2>More than a ride.<br><span>A better journey.</span></h2>
+
             <p>
                 TANDAV TAXI WALA is committed to making your journeys
                 comfortable, convenient and reliable. Whether you need
                 a cab for a local journey, an outstation trip or a
                 self-drive rental, we are here to help you plan your travel.
             </p>
+
             <p class="about-tagline">YOUR JOURNEY, OUR RESPONSIBILITY.</p>
         </div>
     </section>
@@ -391,6 +449,7 @@
 <!-- FOOTER -->
 <footer class="footer" id="contact">
     <div class="footer-grid">
+
         <div class="footer-brand">
             <a href="#home" class="footer-logo">TANDAV <span>TAXI WALA</span></a>
             <p class="footer-slogan">ANY TIME, ANY WHERE.</p>
@@ -440,6 +499,7 @@
 
             <a class="manager-login" href="manager-login.html">Manager Login ↗</a>
         </div>
+
     </div>
 
     <div class="footer-bottom">
